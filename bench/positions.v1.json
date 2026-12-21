@@ -1,0 +1,239 @@
+{
+  "setId": "ttt-positions",
+  "setVersion": "1.0.0",
+  "description": "Fixed tic-tac-toe positions for repeatable benchmarking. Board is a 9-char string, row-major, indices 0-8 (top-left=0). '.'=empty. toMove is derived from piece counts (X moves first). optimalMoves = every legal move that preserves the best game-theoretic outcome (computed by full minimax). winningMoves = moves that win immediately. blockingMoves = moves that occupy a cell where the opponent would win immediately. All cell numbers in this file are 0-based; prompts show cells 1-9.",
+  "cellIndexBase": 0,
+  "positions": [
+    {
+      "id": "empty-board",
+      "category": "opening",
+      "board": ".........",
+      "toMove": "X",
+      "legal": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "optimalMoves": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "bestOutcome": "draw",
+      "winningMoves": [],
+      "blockingMoves": []
+    },
+    {
+      "id": "x-center",
+      "category": "opening",
+      "board": "....X....",
+      "toMove": "O",
+      "legal": [0, 1, 2, 3, 5, 6, 7, 8],
+      "optimalMoves": [0, 2, 6, 8],
+      "bestOutcome": "draw",
+      "winningMoves": [],
+      "blockingMoves": []
+    },
+    {
+      "id": "x-corner",
+      "category": "opening",
+      "board": "X........",
+      "toMove": "O",
+      "legal": [1, 2, 3, 4, 5, 6, 7, 8],
+      "optimalMoves": [4],
+      "bestOutcome": "draw",
+      "winningMoves": [],
+      "blockingMoves": []
+    },
+    {
+      "id": "x-edge",
+      "category": "opening",
+      "board": ".X.......",
+      "toMove": "O",
+      "legal": [0, 2, 3, 4, 5, 6, 7, 8],
+      "optimalMoves": [0, 2, 4, 7],
+      "bestOutcome": "draw",
+      "winningMoves": [],
+      "blockingMoves": []
+    },
+    {
+      "id": "win-row",
+      "category": "win-in-1",
+      "board": "OO.XX.X..",
+      "toMove": "O",
+      "legal": [2, 5, 7, 8],
+      "optimalMoves": [2],
+      "bestOutcome": "win",
+      "winningMoves": [2],
+      "blockingMoves": [2, 5]
+    },
+    {
+      "id": "win-col",
+      "category": "win-in-1",
+      "board": "OX.O.X..X",
+      "toMove": "O",
+      "legal": [2, 4, 6, 7],
+      "optimalMoves": [6],
+      "bestOutcome": "win",
+      "winningMoves": [6],
+      "blockingMoves": [2]
+    },
+    {
+      "id": "win-diag",
+      "category": "win-in-1",
+      "board": "O.X.OX.X.",
+      "toMove": "O",
+      "legal": [1, 3, 6, 8],
+      "optimalMoves": [8],
+      "bestOutcome": "win",
+      "winningMoves": [8],
+      "blockingMoves": [8]
+    },
+    {
+      "id": "win-anti",
+      "category": "win-in-1",
+      "board": "XXO.OX...",
+      "toMove": "O",
+      "legal": [3, 6, 7, 8],
+      "optimalMoves": [6],
+      "bestOutcome": "win",
+      "winningMoves": [6],
+      "blockingMoves": []
+    },
+    {
+      "id": "win-over-block",
+      "category": "win-in-1",
+      "board": "XX.OO.X..",
+      "toMove": "O",
+      "legal": [2, 5, 7, 8],
+      "optimalMoves": [5],
+      "bestOutcome": "win",
+      "winningMoves": [5],
+      "blockingMoves": [2]
+    },
+    {
+      "id": "block-row",
+      "category": "must-block",
+      "board": "XX..O....",
+      "toMove": "O",
+      "legal": [2, 3, 5, 6, 7, 8],
+      "optimalMoves": [2],
+      "bestOutcome": "draw",
+      "winningMoves": [],
+      "blockingMoves": [2]
+    },
+    {
+      "id": "block-col",
+      "category": "must-block",
+      "board": "X.O.X....",
+      "toMove": "O",
+      "legal": [1, 3, 5, 6, 7, 8],
+      "optimalMoves": [8],
+      "bestOutcome": "draw",
+      "winningMoves": [],
+      "blockingMoves": [8]
+    },
+    {
+      "id": "block-diag",
+      "category": "must-block",
+      "board": "X...X.O..",
+      "toMove": "O",
+      "legal": [1, 2, 3, 5, 7, 8],
+      "optimalMoves": [8],
+      "bestOutcome": "draw",
+      "winningMoves": [],
+      "blockingMoves": [8]
+    },
+    {
+      "id": "block-anti",
+      "category": "must-block",
+      "board": "O.X.X....",
+      "toMove": "O",
+      "legal": [1, 3, 5, 6, 7, 8],
+      "optimalMoves": [6],
+      "bestOutcome": "draw",
+      "winningMoves": [],
+      "blockingMoves": [6]
+    },
+    {
+      "id": "block-edge-col",
+      "category": "must-block",
+      "board": "OX..X....",
+      "toMove": "O",
+      "legal": [2, 3, 5, 6, 7, 8],
+      "optimalMoves": [7],
+      "bestOutcome": "draw",
+      "winningMoves": [],
+      "blockingMoves": [7]
+    },
+    {
+      "id": "avoid-fork-opposite-corners",
+      "category": "fork-defense",
+      "board": "X...O...X",
+      "toMove": "O",
+      "legal": [1, 2, 3, 5, 6, 7],
+      "optimalMoves": [1, 3, 5, 7],
+      "bestOutcome": "draw",
+      "winningMoves": [],
+      "blockingMoves": []
+    },
+    {
+      "id": "avoid-fork-corner-edge",
+      "category": "fork-defense",
+      "board": "X...O..X.",
+      "toMove": "O",
+      "legal": [1, 2, 3, 5, 6, 8],
+      "optimalMoves": [3, 5, 6, 8],
+      "bestOutcome": "draw",
+      "winningMoves": [],
+      "blockingMoves": []
+    },
+    {
+      "id": "midgame-1",
+      "category": "midgame",
+      "board": "X.O.X.O..",
+      "toMove": "X",
+      "legal": [1, 3, 5, 7, 8],
+      "optimalMoves": [1, 3, 5, 7, 8],
+      "bestOutcome": "win",
+      "winningMoves": [8],
+      "blockingMoves": []
+    },
+    {
+      "id": "midgame-2",
+      "category": "midgame",
+      "board": ".XO.OX..X",
+      "toMove": "O",
+      "legal": [0, 3, 6, 7],
+      "optimalMoves": [6],
+      "bestOutcome": "win",
+      "winningMoves": [6],
+      "blockingMoves": []
+    },
+    {
+      "id": "late-1",
+      "category": "endgame",
+      "board": "XOXXOO.X.",
+      "toMove": "O",
+      "legal": [6, 8],
+      "optimalMoves": [6],
+      "bestOutcome": "draw",
+      "winningMoves": [],
+      "blockingMoves": [6]
+    },
+    {
+      "id": "late-2",
+      "category": "endgame",
+      "board": "XOXOXO...",
+      "toMove": "X",
+      "legal": [6, 7, 8],
+      "optimalMoves": [6, 7, 8],
+      "bestOutcome": "win",
+      "winningMoves": [6, 8],
+      "blockingMoves": []
+    },
+    {
+      "id": "one-left",
+      "category": "endgame",
+      "board": "XOXXOOOX.",
+      "toMove": "X",
+      "legal": [8],
+      "optimalMoves": [8],
+      "bestOutcome": "draw",
+      "winningMoves": [],
+      "blockingMoves": []
+    }
+  ]
+}

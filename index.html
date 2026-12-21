@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tic-tac-toe vs Built-in Model</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1>Tic-tac-toe vs Built-in Model</h1>
+        <span class="badge" id="backend-badge" aria-live="polite">
+          Checking built-in model…
+        </span>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Views">
+        <button
+          type="button"
+          class="tab is-active"
+          id="tab-play"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-play"
+          data-tab="play"
+        >
+          Play
+        </button>
+        <button
+          type="button"
+          class="tab"
+          id="tab-bench"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-bench"
+          data-tab="bench"
+        >
+          Benchmark
+        </button>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <main class="main-area">
+        <section id="screen-download" class="setup-card" hidden>
+          <h2>Download built-in model</h2>
+          <p id="download-message">
+            Chrome's built-in model downloads once and needs significant free disk space (Chrome lists 22 GB). Click below to start preparing the model.
+          </p>
+          <div class="setup-actions">
+            <button type="button" class="btn btn--primary" id="download-model-btn">
+              Download model
+            </button>
+            <a class="btn" href="?mock=1">See the UI with the mock backend</a>
+          </div>
+          <div class="progress-wrap" id="download-progress-wrap" hidden>
+            <progress id="download-progress" max="100" value="0"></progress>
+            <span id="download-progress-label">0%</span>
+          </div>
+          <p class="error-text" id="download-error" hidden></p>
+        </section>
+
+        <section id="screen-unsupported" class="setup-card" hidden>
+          <h2>Built-in model not supported</h2>
+          <p id="unsupported-reason"></p>
+          <p class="env-line" id="unsupported-browser"></p>
+          <p class="requirements-note">
+            Chrome's Prompt API requires Chrome 148+ on desktop (Windows 10/11, macOS 13+, Linux, or Chromebook Plus) with 22 GB free disk and either a GPU with &gt;4 GB VRAM or a CPU with 16 GB RAM and 4+ cores.
+            <a
+              href="https://developer.chrome.com/docs/ai/prompt-api"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Chrome Prompt API docs</a>.
+          </p>
+          <div class="setup-actions">
+            <a class="btn btn--primary" id="try-mock-btn" href="?mock=1">
+              See the UI with the mock backend
+            </a>
+          </div>
+        </section>
+
+        <section
+          id="panel-play"
+          class="view-panel"
+          role="tabpanel"
+          aria-labelledby="tab-play"
+          hidden
+        >
+          <div class="play-header">
+            <p class="status-text" id="game-status" role="status" aria-live="polite">
+              Your turn (X)
+            </p>
+            <div class="play-actions">
+              <div
+                class="mark-picker"
+                id="mark-picker"
+                role="radiogroup"
+                aria-label="Choose your mark"
+              >
+                <button
+                  type="button"
+                  class="btn btn--toggle is-selected"
+                  id="pick-x-btn"
+                  role="radio"
+                  aria-checked="true"
+                  data-mark="X"
+                >
+                  Play as X (first)
+                </button>
+                <button
+                  type="button"
+                  class="btn btn--toggle"
+                  id="pick-o-btn"
+                  role="radio"
+                  aria-checked="false"
+                  data-mark="O"
+                >
+                  Play as O (second)
+                </button>
+              </div>
+              <button type="button" class="btn btn--danger" id="stop-move-btn" hidden>
+                Stop
+              </button>
+              <button type="button" class="btn btn--primary" id="retry-model-btn" hidden>
+                Ask the model again
+              </button>
+              <button type="button" class="btn" id="new-game-btn">New game</button>
+            </div>
+          </div>
+
+          <div
+            class="board"
+            id="board"
+            role="group"
+            aria-label="Tic-tac-toe board"
+          ></div>
+
+          <p class="hint">
+            Tip: Click a cell or use Tab / Arrow keys and Enter or Space to play.
+          </p>
+
+          <section
+            class="explanation-card"
+            id="explanation-card"
+            aria-live="polite"
+            hidden
+          >
+            <h2 class="explanation-heading">
+              The model's explanation (generated text, not its internal reasoning)
+            </h2>
+            <p class="explanation-text" id="explanation-text"></p>
+            <p class="explanation-meta" id="explanation-meta"></p>
+            <div class="rejected-attempts" id="rejected-attempts" hidden>
+              <h3>Rejected attempts</h3>
+              <ul id="rejected-attempts-list"></ul>
+            </div>
+          </section>
+
+          <section class="game-log" id="game-log-section">
+            <h2>Game log</h2>
+            <ol id="game-log-list"></ol>
+          </section>
+        </section>
+
+        <section
+          id="panel-bench"
+          class="view-panel"
+          role="tabpanel"
+          aria-labelledby="tab-bench"
+          hidden
+        >
+          <div class="bench-section" id="bench-root">
+            <h2>Benchmark</h2>
+            <p class="env-line" id="bench-meta">
+              Loading benchmark positions…
+            </p>
+
+            <div class="bench-controls">
+              <label class="field" for="bench-repeats">
+                <span>Repeats (1–10)</span>
+                <input
+                  id="bench-repeats"
+                  type="number"
+                  min="1"
+                  max="10"
+                  value="3"
+                />
+              </label>
+              <button type="button" class="btn btn--primary" id="bench-start-btn">
+                Start
+              </button>
+              <button type="button" class="btn btn--danger" id="bench-stop-btn" hidden>
+                Stop
+              </button>
+            </div>
+
+            <p class="bench-progress" id="bench-progress" role="status" aria-live="polite"></p>
+            <p class="error-text" id="bench-error" hidden></p>
+
+            <div id="bench-results-wrap" hidden>
+              <div class="table-wrap">
+                <table class="results-table" aria-label="Benchmark summary">
+                  <thead>
+                    <tr>
+                      <th>Group</th>
+                      <th>Moves</th>
+                      <th>Legal 1st %</th>
+                      <th>Legal ≤3 %</th>
+                      <th>Optimal %</th>
+                      <th>Win taken %</th>
+                      <th>Block taken %</th>
+                      <th>Latency p50 / p95</th>
+                      <th>TTFT p50</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bench-table-body"></tbody>
+                </table>
+              </div>
+
+              <div class="bench-controls">
+                <label class="field" for="bench-model-version">
+                  <span>Model version (optional, from chrome://on-device-internals)</span>
+                  <input
+                    id="bench-model-version"
+                    type="text"
+                    placeholder="e.g. 2026.x.x"
+                  />
+                </label>
+                <label class="field" for="bench-notes">
+                  <span>Notes</span>
+                  <input
+                    id="bench-notes"
+                    type="text"
+                    placeholder="Optional notes for this run"
+                  />
+                </label>
+                <button type="button" class="btn btn--primary" id="bench-download-btn">
+                  Download results JSON
+                </button>
+              </div>
+
+              <p class="privacy-note">
+                This file contains your browser and device details listed above. Nothing is uploaded; you choose who to share it with.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./src/ui/play.js"></script>
+  </body>
+</html>

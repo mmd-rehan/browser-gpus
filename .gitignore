@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Exported run logs (share deliberately, not by committing)
+ttt-*.json
+results/
+
+# Logs
+*.log
+npm-debug.log*

@@ -1,0 +1,19 @@
+{
+  "name": "browser-gpus",
+  "version": "0.1.0",
+  "description": "Tic-tac-toe demo and reproducible benchmark for the browser's built-in on-device language model (Chrome Prompt API).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "validate": "node scripts/validate.js"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mmd-rehan/browser-gpus.git"
+  }
+}

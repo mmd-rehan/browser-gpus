@@ -1,0 +1,852 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ttt-runlog/1.0.0",
+  "title": "Tic-tac-toe built-in AI run log, v1",
+  "description": "One exported run (a played game session or a benchmark run). Every number must be measured, never estimated. Use null when a value is not available in this browser. Cells in this file are 0-based (0 = top-left); the cell the model wrote (1-9) is kept separately in attempts[].proposedCell.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "runId",
+    "runType",
+    "startedAt",
+    "endedAt",
+    "app",
+    "environment",
+    "backend",
+    "settings",
+    "moves",
+    "games",
+    "summary",
+    "notes"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "ttt-runlog/1.0.0"
+    },
+    "runId": {
+      "type": "string",
+      "description": "crypto.randomUUID()"
+    },
+    "runType": {
+      "enum": [
+        "game",
+        "benchmark"
+      ]
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "endedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "app": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "promptVersion",
+        "promptSha256",
+        "positionSetVersion"
+      ],
+      "properties": {
+        "name": {
+          "const": "ttt-builtin-ai-bench"
+        },
+        "version": {
+          "type": "string",
+          "description": "App semver from src/version.js"
+        },
+        "promptVersion": {
+          "type": "string",
+          "description": "e.g. 'ttt-prompt-v1'. Bump whenever the system prompt or move prompt text changes."
+        },
+        "promptSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 (crypto.subtle) of the system prompt + move prompt template text"
+        },
+        "positionSetVersion": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "positions file setVersion for benchmark runs, null for games"
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "userAgent",
+        "uaData",
+        "browser",
+        "hardwareConcurrency",
+        "deviceMemoryGB",
+        "webgpu",
+        "computePressure",
+        "longTaskObserverSupported",
+        "language"
+      ],
+      "properties": {
+        "userAgent": {
+          "type": "string"
+        },
+        "uaData": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "navigator.userAgentData.getHighEntropyValues([...]) result, or null if unsupported",
+          "additionalProperties": false,
+          "properties": {
+            "brands": {
+              "type": "array"
+            },
+            "fullVersionList": {
+              "type": "array"
+            },
+            "platform": {
+              "type": "string"
+            },
+            "platformVersion": {
+              "type": "string"
+            },
+            "architecture": {
+              "type": "string"
+            },
+            "bitness": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            },
+            "mobile": {
+              "type": "boolean"
+            }
+          }
+        },
+        "browser": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "fullVersion",
+            "majorVersion"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "e.g. 'Google Chrome', 'Microsoft Edge', 'Chromium', or 'unknown'"
+            },
+            "fullVersion": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "majorVersion": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "hardwareConcurrency": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "deviceMemoryGB": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "navigator.deviceMemory. Coarse, bucketed and capped by the browser (for example 8 can mean 8 or more). Not the memory the model uses."
+        },
+        "webgpu": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "available",
+            "adapterInfo"
+          ],
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "adapterInfo": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "vendor": {
+                  "type": "string"
+                },
+                "architecture": {
+                  "type": "string"
+                },
+                "device": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "computePressure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "supported",
+            "knownSources"
+          ],
+          "properties": {
+            "supported": {
+              "type": "boolean"
+            },
+            "knownSources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "longTaskObserverSupported": {
+          "type": "boolean"
+        },
+        "language": {
+          "type": "string"
+        }
+      }
+    },
+    "backend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "cohort",
+        "apiPresent",
+        "availability",
+        "availabilityOptions",
+        "modelId",
+        "modelVersion",
+        "libraryVersion",
+        "sessionOptions",
+        "samplingMode",
+        "contextWindow",
+        "structuredOutput",
+        "setup"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "builtin-prompt-api",
+            "webllm",
+            "mock"
+          ],
+          "description": "'mock' is the scripted test backend; its logs are for development only"
+        },
+        "cohort": {
+          "type": "string",
+          "description": "'builtin' for the browser's own model; 'webgpu:webllm:<modelId>' for the fallback; 'mock' for the scripted test backend. Results from different cohorts must never be merged."
+        },
+        "apiPresent": {
+          "type": "boolean",
+          "description": "For builtin: typeof LanguageModel !== 'undefined'. For webllm: navigator.gpu present."
+        },
+        "availability": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Raw string returned by LanguageModel.availability(options), e.g. 'available', 'downloadable', 'downloading', 'unavailable'. null for webllm."
+        },
+        "availabilityOptions": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "modelId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "WebLLM model id. null for builtin (the API does not expose one)."
+        },
+        "modelVersion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "exposedByApi",
+            "userReported"
+          ],
+          "properties": {
+            "exposedByApi": {
+              "type": "boolean",
+              "description": "false for the built-in model today"
+            },
+            "userReported": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Optional text the user pasted, e.g. from chrome://on-device-internals"
+            }
+          }
+        },
+        "libraryVersion": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "WebLLM package version actually loaded; null for builtin"
+        },
+        "sessionOptions": {
+          "type": "object",
+          "description": "Exact options object passed to LanguageModel.create / CreateMLCEngine + request params (minus functions)"
+        },
+        "samplingMode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "session.samplingMode if exposed, else null"
+        },
+        "contextWindow": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "session.contextWindow if exposed, else null"
+        },
+        "structuredOutput": {
+          "enum": [
+            "responseConstraint",
+            "webllm-json-schema",
+            "none"
+          ]
+        },
+        "setup": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "downloadTriggered",
+            "downloadMs",
+            "createSessionMs"
+          ],
+          "properties": {
+            "downloadTriggered": {
+              "type": "boolean"
+            },
+            "downloadMs": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "createSessionMs": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxAttempts",
+        "repeats",
+        "sessionStrategy",
+        "streaming",
+        "modelMarkInGames",
+        "warmupPrompts"
+      ],
+      "properties": {
+        "maxAttempts": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "repeats": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Benchmark: times each position is asked. 1 for games."
+        },
+        "sessionStrategy": {
+          "const": "fresh-clone-per-move"
+        },
+        "streaming": {
+          "type": "boolean"
+        },
+        "modelMarkInGames": {
+          "enum": [
+            "X",
+            "O",
+            null
+          ]
+        },
+        "warmupPrompts": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Untimed, unrecorded prompts sent before measuring (benchmark default 1, games 0)"
+        }
+      }
+    },
+    "moves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "seq",
+          "gameId",
+          "positionId",
+          "repeat",
+          "boardBefore",
+          "modelMark",
+          "attempts",
+          "finalCell",
+          "outcome",
+          "fallbackApplied",
+          "retries",
+          "explanation",
+          "scoring",
+          "device",
+          "contextUsageAfter"
+        ],
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "gameId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "positionId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "repeat": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "boardBefore": {
+            "type": "string",
+            "pattern": "^[XO.]{9}$"
+          },
+          "modelMark": {
+            "enum": [
+              "X",
+              "O"
+            ]
+          },
+          "attempts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attempt",
+                "startedAt",
+                "ttftMs",
+                "totalMs",
+                "rawOutput",
+                "outputChars",
+                "parse",
+                "proposedCell",
+                "legality",
+                "error"
+              ],
+              "properties": {
+                "attempt": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "startedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "ttftMs": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Time from calling promptStreaming to the first non-empty chunk. null when not streaming or on error before any chunk."
+                },
+                "totalMs": {
+                  "type": "number",
+                  "description": "Time from the call to the full response (or error)."
+                },
+                "rawOutput": {
+                  "type": "string",
+                  "description": "Model text, truncated to 2000 chars"
+                },
+                "outputChars": {
+                  "type": "integer"
+                },
+                "parse": {
+                  "enum": [
+                    "ok",
+                    "invalid-json",
+                    "schema-mismatch",
+                    "error"
+                  ]
+                },
+                "proposedCell": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "The 'move' value exactly as the model gave it (expected 1-9)"
+                },
+                "legality": {
+                  "enum": [
+                    "legal",
+                    "occupied",
+                    "out-of-range",
+                    "not-proposed"
+                  ]
+                },
+                "error": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "finalCell": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 8,
+            "description": "0-based cell the model played legally; null if every attempt failed"
+          },
+          "outcome": {
+            "enum": [
+              "legal-first-try",
+              "legal-after-retry",
+              "failed"
+            ]
+          },
+          "fallbackApplied": {
+            "type": "boolean",
+            "description": "Games only: true if the app played a random legal move because the model failed. Never true in benchmarks."
+          },
+          "retries": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "attempts.length - 1"
+          },
+          "explanation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The model's own explanation text from the accepted attempt. It is generated text, not the model's internal reasoning."
+          },
+          "scoring": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Benchmark only (null in games)",
+            "additionalProperties": false,
+            "properties": {
+              "isOptimal": {
+                "type": "boolean"
+              },
+              "hadWinningMove": {
+                "type": "boolean"
+              },
+              "playedWinningMove": {
+                "type": "boolean"
+              },
+              "hadBlockingMove": {
+                "type": "boolean"
+              },
+              "playedBlockingMove": {
+                "type": "boolean"
+              }
+            }
+          },
+          "device": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pressureSamples",
+              "longTasks"
+            ],
+            "properties": {
+              "pressureSamples": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source",
+                    "state",
+                    "msFromMoveStart"
+                  ],
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "enum": [
+                        "nominal",
+                        "fair",
+                        "serious",
+                        "critical"
+                      ]
+                    },
+                    "msFromMoveStart": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "longTasks": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "count": {
+                    "type": "integer"
+                  },
+                  "totalMs": {
+                    "type": "number"
+                  },
+                  "maxMs": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          },
+          "contextUsageAfter": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "session.contextUsage after the accepted attempt, if exposed"
+          }
+        }
+      }
+    },
+    "games": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "gameId",
+          "humanMark",
+          "modelMark",
+          "result",
+          "moveCount"
+        ],
+        "properties": {
+          "gameId": {
+            "type": "string"
+          },
+          "humanMark": {
+            "enum": [
+              "X",
+              "O"
+            ]
+          },
+          "modelMark": {
+            "enum": [
+              "X",
+              "O"
+            ]
+          },
+          "result": {
+            "enum": [
+              "human-win",
+              "model-win",
+              "draw",
+              "abandoned"
+            ]
+          },
+          "moveCount": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "modelMoves",
+        "legalFirstTryRate",
+        "legalWithinMaxAttemptsRate",
+        "failedMoves",
+        "totalRetries",
+        "invalidJsonCount",
+        "illegalProposalCount",
+        "latencyMs",
+        "ttftMs",
+        "optimalRate",
+        "winTakenRate",
+        "blockTakenRate",
+        "byCategory"
+      ],
+      "properties": {
+        "modelMoves": {
+          "type": "integer"
+        },
+        "legalFirstTryRate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "legalWithinMaxAttemptsRate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "failedMoves": {
+          "type": "integer"
+        },
+        "totalRetries": {
+          "type": "integer"
+        },
+        "invalidJsonCount": {
+          "type": "integer",
+          "description": "attempts with parse != 'ok'"
+        },
+        "illegalProposalCount": {
+          "type": "integer",
+          "description": "attempts parsed ok but legality is 'occupied' or 'out-of-range'"
+        },
+        "latencyMs": {
+          "$ref": "#/$defs/stats"
+        },
+        "ttftMs": {
+          "$ref": "#/$defs/stats"
+        },
+        "optimalRate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Benchmark: share of moves with scoring.isOptimal; failed moves count as not optimal"
+        },
+        "winTakenRate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Among moves where a winning move existed"
+        },
+        "blockTakenRate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Among moves where a block existed and no win existed"
+        },
+        "byCategory": {
+          "type": "object",
+          "description": "Benchmark: category -> { n, legalFirstTryRate, optimalRate }"
+        }
+      }
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "$defs": {
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n",
+        "min",
+        "p50",
+        "p95",
+        "max",
+        "mean"
+      ],
+      "description": "Over every attempt with a measured value. All null when n is 0. Percentiles use the nearest-rank method.",
+      "properties": {
+        "n": {
+          "type": "integer"
+        },
+        "min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "p50": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "p95": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mean": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}
