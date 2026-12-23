@@ -96,3 +96,7 @@ Checked against the live [Chrome Prompt API docs](https://developer.chrome.com/d
 - `LanguageModel.availability({ expectedInputs, expectedOutputs })` returns `"unavailable"`, `"downloadable"`, `"downloading"`, or `"available"`.
 - `LanguageModel.create({ expectedInputs, expectedOutputs, initialPrompts, monitor, signal })` creates the base session. `temperature` and `topK` are extension-only and are not passed.
 - Each move uses `session.clone()`, then `session.promptStreaming(text, { responseConstraint, signal })`, and finally `session.destroy()`. `session.contextUsage` and `session.contextWindow` are recorded when present.
+
+## License
+
+Released under the [MIT License](LICENSE).

@@ -2,6 +2,7 @@
   "name": "browser-gpus",
   "version": "0.1.0",
   "description": "Tic-tac-toe demo and reproducible benchmark for the browser's built-in on-device language model (Chrome Prompt API).",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
